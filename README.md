@@ -69,6 +69,6 @@ ZQX is proprietary software, with free and paid plans. The price is per **user**
 | **Premium** | Per user, per month | ZQX hosted | SIEM audit log streaming, sharing across xnets |
 | **Enterprise** | Per user and **per controller** | **Self-hosted controllers** and ZQX hosted | Sovereign, on-premises and air-gapped controllers (14-day evaluation mode), 100G throughput, custom SLA |
 
-For the full terms, refer to the [End-User License Agreement](LICENSE). For Enterprise controller licences, write to [sales@zqxnet.com](mailto:sales@zqxnet.com).
+For the full terms, refer to the [End-User License Agreement](LICENSE), the [Terms of Service](https://zqxnet.com/terms) and the [Privacy Policy](https://zqxnet.com/privacy). For Enterprise controller licences, write to [sales@zqxnet.com](mailto:sales@zqxnet.com).
 
 ZQX includes open-source components. Their licences are in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).

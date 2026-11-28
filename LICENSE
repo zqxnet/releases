@@ -1,13 +1,14 @@
 ZQX PROPRIETARY SOFTWARE LICENSE AGREEMENT (EULA)
 
-Copyright (c) 2026 ZQX Net (https://zqxnet.com). All rights reserved.
+Copyright (c) 2026 ZQX Networks Pte. Ltd. (Singapore, UEN 202652667N;
+https://zqxnet.com). All rights reserved.
 SaaS Console: https://console.zqxnet.com | Split-DNS: *.zqxnode.com
 
 IMPORTANT: THE ZQX COMPONENTS OF THIS SOFTWARE AND THEIR SOURCE CODE ARE
-CONFIDENTIAL AND PROPRIETARY TO ZQX NET. THE ZQX COMPONENTS ARE NOT OPEN-SOURCE
-SOFTWARE AND ARE NOT SUBJECT TO ANY SOURCE CONVERSION LICENSE. THE SOFTWARE ALSO
-INCLUDES THIRD-PARTY OPEN-SOURCE COMPONENTS UNDER THEIR OWN LICENSES (SEE
-SECTION 6).
+CONFIDENTIAL AND PROPRIETARY TO ZQX NETWORKS PTE. LTD. ("ZQX"). THE ZQX
+COMPONENTS ARE NOT OPEN-SOURCE SOFTWARE AND ARE NOT SUBJECT TO ANY SOURCE
+CONVERSION LICENSE. THE SOFTWARE ALSO INCLUDES THIRD-PARTY OPEN-SOURCE
+COMPONENTS UNDER THEIR OWN LICENSES (SEE SECTION 6).
 
 1. PROPRIETARY OWNERSHIP
    All ZQX software components—including `zqx` (CLI), `zqxd` (node daemon),
@@ -16,18 +17,19 @@ SECTION 6).
    (controller), `zqx-console`, and `zqx-saas`—and all related source code,
    object code, protocols, and documentation (collectively, the "Software"),
    except the Third-Party Components (Section 6), are the exclusive proprietary
-   property of ZQX Net and its licensors.
+   property of ZQX and its licensors.
 
 2. LICENSE GRANT BY TIER
    Subject to compliance with this Agreement and applicable subscription payment,
-   ZQX Net grants Customer a revocable, non-exclusive, non-transferable,
+   ZQX grants Customer a revocable, non-exclusive, non-transferable,
    non-sublicensable license to install and use the compiled binary Software
    solely according to Customer's active plan:
 
    (a) Personal Plan (Free):
        Free of charge for up to ten (10) users on the ZQX Hosted SaaS
-       platform (`console.zqxnet.com`), with unlimited connected user devices.
-       Does NOT include rights to operate self-hosted controllers.
+       platform (`console.zqxnet.com`), with up to fifty (50) nodes in its
+       hosted xnet, and one (1) controller of Customer's own, with no node
+       limit in the xnets on that controller.
 
    (b) Starter Plan (Per User):
        Billed per active user seat per month on the ZQX Hosted SaaS
@@ -58,7 +60,7 @@ SECTION 6).
        user seat limits, controller count limits, or evaluation timers.
    (d) Host, resell, white-label, or offer the Software as a managed service or
        competing fabric controller service to third parties without written
-       Enterprise MSP authorization from ZQX Net.
+       Enterprise MSP authorization from ZQX.
 
 4. WARRANTIES, SLA & INDEMNIFICATION
    Personal, Starter, and Premium tiers are provided "AS IS" without warranty of
@@ -67,7 +69,7 @@ SECTION 6).
    intellectual property indemnification as specified in their MSA.
 
 5. LIMITATION OF LIABILITY
-   IN NO EVENT SHALL ZQX NET BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL,
+   IN NO EVENT SHALL ZQX BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL,
    CONSEQUENTIAL, OR EXEMPLARY DAMAGES ARISING OUT OF OR RELATED TO USE OF THE
    SOFTWARE.
 
@@ -79,6 +81,16 @@ SECTION 6).
    in this Agreement limits the rights that those licenses grant to Customer,
    and Section 3 does not apply to a Third-Party Component to the extent that
    its license grants broader rights.
+
+7. HOSTED SERVICE TERMS AND PRIVACY
+   Use of the ZQX Hosted SaaS platform is also governed by the Terms of
+   Service at https://zqxnet.com/terms and the Privacy Policy at
+   https://zqxnet.com/privacy.
+
+8. GOVERNING LAW
+   This Agreement is governed by the laws of Singapore. The courts of
+   Singapore have exclusive jurisdiction over any dispute arising out of or
+   related to this Agreement.
 
 For Enterprise licensing, self-hosted controller seats, and commercial inquiries:
 Website: https://zqxnet.com | Email: sales@zqxnet.com | Legal: legal@zqxnet.com
