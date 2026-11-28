@@ -60,7 +60,7 @@ zqx netcheck                    # UDP, the relay and the NAT
 
 ## Plans and licence
 
-ZQX is proprietary software, with free and paid plans. The price is per **user**, with no limit on personal nodes.
+ZQX is proprietary software, with free and paid plans. The price is per **user**. The Personal plan's hosted xnet holds up to 50 nodes. The xnets on your own controller have no node limit.
 
 | Plan | Users | Controller | Main features |
 | :--- | :--- | :--- | :--- |
