@@ -21,7 +21,7 @@ All files are on the [releases page](https://github.com/zqxnet/releases/releases
 Download `zqx-setup-x86_64.exe` (Intel and AMD) or `zqx-setup-arm64.exe` (Windows on ARM).
 
 **What the setup does:**
-- It installs the binaries (`zqx.exe`, `zqxd.exe`, `zqx-tray.exe`, `zqx-stir.exe`) and the Wintun adapter driver, with its licence (`WINTUN-LICENSE.txt`), in `C:\Program Files\ZQX`. The open-source notices (`THIRD-PARTY-NOTICES.txt`) are in the same folder.
+- It installs the binaries (`zqx.exe`, `zqxd.exe`, `zqx-tray.exe`) and the Wintun adapter driver, with its licence (`WINTUN-LICENSE.txt`), in `C:\Program Files\ZQX`. The open-source notices (`THIRD-PARTY-NOTICES.txt`) are in the same folder.
 - It adds `C:\Program Files\ZQX` to the system `PATH`.
 - It registers and starts the Windows service `ZQXD` (`zqxd install-service`). The service restarts if it fails. The setup tells you if the service cannot start.
 - It adds a Windows Firewall rule (group `ZQX`) that lets peers reach `zqxd.exe` over UDP. Thus nodes can connect directly, not through the relay. Uninstallation removes the rule.
@@ -77,7 +77,7 @@ The disk image holds the same package as `zqx-macos-arm64.pkg`. When the package
 
 **What the package does:**
 - It installs `ZQX.app` in `/Applications`.
-- It makes links to the CLI binaries (`zqx`, `zqxd`, `zqx-stir`) in `/usr/local/bin`.
+- It makes links to the CLI binaries (`zqx`, `zqxd`) in `/usr/local/bin`.
 - It adds `/usr/local/bin` to the system `PATH` (`/etc/paths.d/zqx`).
 - It installs the `zqxd` LaunchDaemon (`/Library/LaunchDaemons/com.zqxnet.zqxd.plist`).
   - The daemon runs as root, so that it can make the `utun` virtual adapter.
@@ -136,7 +136,7 @@ Download `zqx-macos-arm64.tar.gz`. Extract it, and move the binaries:
 
 ```bash
 tar -xzf zqx-macos-arm64.tar.gz
-sudo mv zqx zqxd zqx-stir /usr/local/bin/
+sudo mv zqx zqxd /usr/local/bin/
 ```
 
 ### Uninstall from macOS
@@ -158,7 +158,7 @@ curl -fsSL https://raw.githubusercontent.com/zqxnet/releases/main/install.sh | b
 
 The script:
 - downloads the latest release and checks it against the release's SHA-256 digest;
-- installs `zqx`, `zqxd` and `zqx-stir` to `/usr/local/bin`;
+- installs `zqx` and `zqxd` to `/usr/local/bin`;
 - makes the `zqx` operator group and adds you to it;
 - installs and starts the `zqxd` systemd service (below);
 - asks for an auth key from the console (**Add node**), and joins the xnet. The key is not shown, and it is not written to disk or to the shell history.
@@ -177,7 +177,7 @@ Download `zqx-linux-amd64.tar.gz`. Extract it, and move the binaries:
 
 ```bash
 tar -xzf zqx-linux-amd64.tar.gz
-sudo mv zqx zqxd zqx-stir /usr/local/bin/
+sudo mv zqx zqxd /usr/local/bin/
 ```
 
 ### Run zqxd as a systemd service
