@@ -15,13 +15,13 @@ This repository has the official ZQX installers, packages and user guides. To ma
 
 ## Downloads
 
-The installers and packages for Windows, macOS and Linux are on the [releases page](https://github.com/zqxnet/releases/releases/latest).
+The installers and packages for Windows, macOS and Linux are on the [releases page](https://github.com/zqxnet/releases/releases/latest). The Windows files come from [v0.30.11](https://github.com/zqxnet/releases/releases/tag/v0.30.11) for now.
 
 | Platform | Download | Contents |
 | :--- | :--- | :--- |
-| **Windows (installer)** | [`zqx-setup-x86_64.exe`](https://github.com/zqxnet/releases/releases/latest/download/zqx-setup-x86_64.exe) | Setup wizard and silent installer: tray app, service, CLI, Wintun |
-| **Windows on ARM (installer)** | [`zqx-setup-arm64.exe`](https://github.com/zqxnet/releases/releases/latest/download/zqx-setup-arm64.exe) | The same installer, for ARM64 nodes |
-| **Windows (portable)** | [`zqx-windows-x86_64.zip`](https://github.com/zqxnet/releases/releases/latest/download/zqx-windows-x86_64.zip) | Zip archive: tray app (`zqx-tray.exe`), service, CLI, Wintun driver |
+| **Windows (installer)** | [`zqx-setup-x86_64.exe`](https://github.com/zqxnet/releases/releases/download/v0.30.11/zqx-setup-x86_64.exe) | Setup wizard and silent installer: tray app, service, CLI, Wintun |
+| **Windows on ARM (installer)** | [`zqx-setup-arm64.exe`](https://github.com/zqxnet/releases/releases/download/v0.30.11/zqx-setup-arm64.exe) | The same installer, for ARM64 nodes |
+| **Windows (portable)** | [`zqx-windows-x86_64.zip`](https://github.com/zqxnet/releases/releases/download/v0.30.11/zqx-windows-x86_64.zip) | Zip archive: tray app (`zqx-tray.exe`), service, CLI, Wintun driver |
 | **macOS (installer)** | [`zqx-macos-arm64.pkg`](https://github.com/zqxnet/releases/releases/latest/download/zqx-macos-arm64.pkg) | Installer package: `ZQX.app`, the `zqxd` LaunchDaemon (virtual adapter) and the CLI in `/usr/local/bin` |
 | **macOS (disk image)** | [`zqx-macos-arm64.dmg`](https://github.com/zqxnet/releases/releases/latest/download/zqx-macos-arm64.dmg) | Disk image: the installer package (`Install ZQX.pkg`, recommended) and `ZQX.app` for an app-only install |
 | **macOS (app)** | [`zqx-macos-arm64-app.zip`](https://github.com/zqxnet/releases/releases/latest/download/zqx-macos-arm64-app.zip) | The menu bar app bundle (`ZQX.app`) |
