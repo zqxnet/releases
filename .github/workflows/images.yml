@@ -7,6 +7,7 @@ name: Images
 #   zqx-registry-image-linux-amd64.tar.gz         -> ghcr.io/zqxnet/zqx:<version>
 #   zqx-ingress-cftunnel-registry-image-linux-amd64.tar.gz -> ghcr.io/zqxnet/zqx-ingress-cftunnel:<version>
 #   zqx-ingress-cfworker-registry-image-linux-amd64.tar.gz -> ghcr.io/zqxnet/zqx-ingress-cfworker:<version>
+#   zqx-ingress-f5xc-registry-image-linux-amd64.tar.gz -> ghcr.io/zqxnet/zqx-ingress-f5xc:<version>
 # Each file is checked against its .sha256, and its manifest against the
 # digest it names, before it is pushed (skopeo --preserve-digests). Started
 # by the release (repository_dispatch "images"), or by hand for a version.
@@ -46,10 +47,11 @@ jobs:
             -p 'zqx-control-registry-image-linux-amd64.tar.gz' -p 'zqx-control-registry-image-linux-amd64.tar.gz.sha256' \
             -p 'zqx-registry-image-linux-amd64.tar.gz' -p 'zqx-registry-image-linux-amd64.tar.gz.sha256' \
             -p 'zqx-ingress-cftunnel-registry-image-linux-amd64.tar.gz' -p 'zqx-ingress-cftunnel-registry-image-linux-amd64.tar.gz.sha256' \
-            -p 'zqx-ingress-cfworker-registry-image-linux-amd64.tar.gz' -p 'zqx-ingress-cfworker-registry-image-linux-amd64.tar.gz.sha256'
+            -p 'zqx-ingress-cfworker-registry-image-linux-amd64.tar.gz' -p 'zqx-ingress-cfworker-registry-image-linux-amd64.tar.gz.sha256' \
+            -p 'zqx-ingress-f5xc-registry-image-linux-amd64.tar.gz' -p 'zqx-ingress-f5xc-registry-image-linux-amd64.tar.gz.sha256'
           sha256sum -c zqx-control-registry-image-linux-amd64.tar.gz.sha256 zqx-registry-image-linux-amd64.tar.gz.sha256 \
-            zqx-ingress-cftunnel-registry-image-linux-amd64.tar.gz.sha256 zqx-ingress-cfworker-registry-image-linux-amd64.tar.gz.sha256
-          for name in zqx-control zqx zqx-ingress-cftunnel zqx-ingress-cfworker; do
+            zqx-ingress-cftunnel-registry-image-linux-amd64.tar.gz.sha256 zqx-ingress-cfworker-registry-image-linux-amd64.tar.gz.sha256 zqx-ingress-f5xc-registry-image-linux-amd64.tar.gz.sha256
+          for name in zqx-control zqx zqx-ingress-cftunnel zqx-ingress-cfworker zqx-ingress-f5xc; do
             mkdir -p "$name.dir"
             tar -C "$name.dir" -xzf "$name-registry-image-linux-amd64.tar.gz"
             src=$(skopeo inspect --override-os linux --override-arch amd64 --format '{{index .Labels "org.opencontainers.image.source"}}' "dir:$name.dir")
@@ -60,7 +62,7 @@ jobs:
       - name: Push to ghcr.io, digests kept
         run: |
           set -eu
-          for name in zqx-control zqx zqx-ingress-cftunnel zqx-ingress-cfworker; do
+          for name in zqx-control zqx zqx-ingress-cftunnel zqx-ingress-cfworker zqx-ingress-f5xc; do
             ref="ghcr.io/zqxnet/$name:$VERSION"
             digest="sha256:$(sha256sum "$name.dir/manifest.json" | cut -d' ' -f1)"
             # The image is an OCI index (the image and its provenance): --all
