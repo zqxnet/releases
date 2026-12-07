@@ -26,7 +26,7 @@ The installers and packages for Windows, macOS and Linux are on the [releases pa
 | **macOS (disk image)** | [`zqx-macos-arm64.dmg`](https://github.com/zqxnet/releases/releases/latest/download/zqx-macos-arm64.dmg) | Disk image: the installer package (`Install ZQX.pkg`, recommended) and `ZQX.app` for an app-only install |
 | **macOS (app)** | [`zqx-macos-arm64-app.zip`](https://github.com/zqxnet/releases/releases/latest/download/zqx-macos-arm64-app.zip) | The menu bar app bundle (`ZQX.app`) |
 | **macOS (CLI)** | [`zqx-macos-arm64.tar.gz`](https://github.com/zqxnet/releases/releases/latest/download/zqx-macos-arm64.tar.gz) | Command-line binaries (`zqx`, `zqxd`) |
-| **Linux** | [`zqx-linux-amd64.tar.gz`](https://github.com/zqxnet/releases/releases/latest/download/zqx-linux-amd64.tar.gz) | x86_64 binaries (`zqx`, `zqxd`) |
+| **Linux** | [`zqx-linux-amd64.tar.gz`](https://github.com/zqxnet/releases/releases/latest/download/zqx-linux-amd64.tar.gz) | Static x86_64 binaries (`zqx`, `zqxd`) for any Linux with kernel 3.2 or later, with or without glibc |
 
 For the installation steps, refer to the [installation guide](docs/installation.md). For the commands, refer to the [CLI reference](docs/cli-reference.md).
 
