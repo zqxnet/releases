@@ -148,6 +148,8 @@ sudo zqx-uninstall --purge   # also removes the identity, the state and the logs
 
 ## Linux
 
+The Linux binaries are static: they run on any x86-64 Linux with kernel 3.2 or later, with or without glibc. This includes older systems and network appliances, and distributions such as Alpine.
+
 ### Option 1: one-line install (recommended)
 
 Run this on the machine, as root or as a user with `sudo` (x86-64):
@@ -229,6 +231,8 @@ sudo usermod -aG zqx <user>
 ```
 
 The daemon checks each change against the user that the kernel reports. Read replies hold no keys or secrets.
+
+Users from a directory (LDAP or Active Directory) can be in the group too, in the directory or in `/etc/group`. The daemon checks the groups of their login session, so they must log in again after the change.
 
 ## Containers
 
