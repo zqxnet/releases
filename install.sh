@@ -11,6 +11,8 @@
 # A hosted xnet needs only the key: the node finds its controller from the
 # key. For a self-hosted controller, give its address:
 #   curl -fsSL https://raw.githubusercontent.com/zqxnet/releases/main/install.sh | ZQX_SERVER=<address> bash
+# ZQX_VERSION=<x.y.z> installs that release instead of the latest: the one
+# that matches a self-hosted controller (its Add a node command sets it).
 #
 # - The download is checked against the release's SHA-256 digest.
 # - The key is read without echo, passed to `zqx up` in the environment (not
@@ -23,6 +25,7 @@ set -euo pipefail
 REPO=zqxnet/releases
 ASSET=zqx-linux-amd64.tar.gz
 SERVER=${ZQX_SERVER:-}
+VERSION=${ZQX_VERSION:-}
 
 [ "$(uname -s)" = Linux ] || { echo "This script is for Linux."; exit 1; }
 [ "$(uname -m)" = x86_64 ] || { echo "Only x86-64 Linux has a release build ($(uname -m) found)."; exit 1; }
@@ -35,8 +38,15 @@ TARGET_USER=${SUDO_USER:-$(id -un)}
 WORK=$(mktemp -d); trap 'rm -rf "$WORK"' EXIT
 cd "$WORK"
 
-echo "== Finding the latest release"
-curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" -o release.json
+if [ -n "$VERSION" ]; then
+  [[ "$VERSION" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "ZQX_VERSION must be a version such as 0.36.19 ($VERSION given)."; exit 1; }
+  echo "== Finding release v${VERSION#v}"
+  curl -fsSL "https://api.github.com/repos/$REPO/releases/tags/v${VERSION#v}" -o release.json \
+    || { echo "No release v${VERSION#v} in $REPO. Install the release that matches your controller."; exit 1; }
+else
+  echo "== Finding the latest release"
+  curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" -o release.json
+fi
 read -r TAG DIGEST < <(python3 -I -c '
 import json, sys
 r = json.load(open("release.json"))
@@ -54,9 +64,11 @@ BIN_DIR=$(dirname "$(find pkg -type f -name zqxd | head -1)")
 [ -x "$BIN_DIR/zqxd" ] && [ -x "$BIN_DIR/zqx" ] || { echo "The archive has no zqx/zqxd."; exit 1; }
 
 echo "== Installing to /usr/local/bin"
-for b in zqx zqxd zqx-stir; do
+for b in zqx zqxd; do
   [ -f "$BIN_DIR/$b" ] && $SUDO install -m 0755 "$BIN_DIR/$b" /usr/local/bin/$b
 done
+# The relay (zqx-stir) is not part of a node: earlier releases installed it.
+$SUDO rm -f /usr/local/bin/zqx-stir
 NOTICES=$(find pkg -type f -name THIRD-PARTY-NOTICES.txt | head -1)
 if [ -n "$NOTICES" ]; then
   $SUDO install -d /usr/local/share/doc/zqx
@@ -92,8 +104,13 @@ for _ in $(seq 1 20); do [ -S /var/run/zqx/zqxd.sock ] && break; sleep 0.5; done
 echo "   $(/usr/local/bin/zqxd --version), active"
 
 echo "== Join your xnet"
-echo "   In the console: Add node. Copy the key from the command"
-echo "   (the part after --auth-key, including any .suffix)."
+if [ -n "$SERVER" ]; then
+  echo "   Make a key on your controller (Keys & admission), or in the console"
+  echo "   (Add node: the part after --auth-key, including any .suffix)."
+else
+  echo "   In the console: Add node. Copy the key from the command"
+  echo "   (the part after --auth-key, including any .suffix)."
+fi
 [ -z "$SERVER" ] || echo "   Controller: $SERVER"
 SERVER_ARG=${SERVER:+--server $SERVER }
 read -r -s -p "   Auth key (hidden): " KEY < /dev/tty; echo
