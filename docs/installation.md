@@ -9,7 +9,7 @@ All files are on the [releases page](https://github.com/zqxnet/releases/releases
 | Windows | Install for all users, with the service and the tray (recommended) | `zqx-setup-x86_64.exe` or `zqx-setup-arm64.exe` |
 | Windows | Portable, without the setup wizard | `zqx-windows-x86_64.zip` or `zqx-windows-arm64.zip` |
 | macOS | Full fabric IP routing (recommended) | `zqx-macos-arm64.dmg` (open `Install ZQX.pkg` in it), or `zqx-macos-arm64.pkg` |
-| macOS | The app only | `zqx-macos-arm64.dmg` (drag `ZQX.app` to `Applications`) |
+| macOS | The app only | `zqx-macos-arm64-app.zip` (move `ZQX.app` to `Applications`) |
 | macOS | The command line only | `zqx-macos-arm64.tar.gz` |
 | Linux | The binaries and a systemd service | `zqx-linux-amd64.tar.gz` |
 | Docker, Kubernetes | A node in a container | The image `ghcr.io/zqxnet/zqx:<version>` |
@@ -123,10 +123,10 @@ The disk image holds the same package as `zqx-macos-arm64.pkg`. When the package
 sudo installer -pkg zqx-macos-arm64.pkg -target /
 ```
 
-### Option 2: app only, from the disk image
+### Option 2: app only
 
-1. Download `zqx-macos-arm64.dmg`, and open it.
-2. Drag `ZQX.app` into the `Applications` folder.
+1. Download `zqx-macos-arm64-app.zip`, and open it.
+2. Move `ZQX.app` into the `Applications` folder.
 
 The app alone does not install the LaunchDaemon. The menu bar app then starts `zqxd` as your user. This gives the SOCKS5 proxy and Fabric DNS, but `zqxd` cannot make the virtual adapter. For full fabric IP routing, use the `.pkg`.
 
