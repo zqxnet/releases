@@ -36,7 +36,7 @@ Download `zqx-setup-x86_64.exe` (Intel and AMD) or `zqx-setup-arm64.exe` (Window
 
 **To add the PC to your xnet:**
 - **With your account:** select **Log in…** from the ZQX tray icon. Your browser opens: log in, and that is all.
-- **With a key:** in the console, click **Add node**. Run the command in a terminal. Or copy the command, and select **Join with auth key…** from the tray icon. The tray offers to join with the copied command.
+- **With a key:** in the console, choose **Add node** > **A server**, and copy the line. Then select **Join with a key…** from the tray icon. The tray offers to join with the copied key.
 - A user who is not an administrator can log in a PC that has not joined, from the PC's own screen (not over Remote Desktop). **Log out** in the tray menu logs out the person: the PC stays in its xnet. **Log in…** also shows on a PC that joined with a key and has no person. **Reset…** makes the PC leave its xnet.
 - A PC with no label and no person shows, in the tray menu, when it loses access. After that time it shows **Needs identity**. **Log in…**, or a label from an admin, gives the access back.
 - **Login expiry:** from 14 days before your login on the PC expires, the tray menu shows "Log in again before `<date>`" and **Log in again…**, with a notice at 14, 3 and 1 days. After the expiry the PC is logged out and keeps the access of its labels: **Log in again…** gives your access back.
@@ -159,19 +159,27 @@ curl -fsSL https://raw.githubusercontent.com/zqxnet/releases/main/install.sh | b
 ```
 
 The script:
-- downloads the latest release and checks it against the release's SHA-256 digest;
+- downloads the latest release and checks it against the release's SHA-384 digest;
 - installs `zqx` and `zqxd` to `/usr/local/bin`;
 - makes the `zqx` operator group and adds you to it;
 - installs and starts the `zqxd` systemd service (below);
-- asks for an auth key from the console (**Add node**), and joins the xnet. The key is not shown, and it is not written to disk or to the shell history.
+- joins your xnet: it prints a login link. Open it in any browser, on any computer.
 
-A hosted xnet needs only the key: the node finds its controller from the key. For a self-hosted controller, give its address:
+To join with a key, copy the line from the console (**Add node** > **A server**). It has the key in it, and the script asks nothing:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/zqxnet/releases/main/install.sh | ZQX_SERVER=<address> bash
+curl -fsSL https://raw.githubusercontent.com/zqxnet/releases/main/install.sh | ZQX_AUTH_KEY=<key> bash
 ```
 
-On a node that has already joined, press Enter at the key prompt: the script upgrades the binaries and keeps the node's identity.
+The key works one time, for 24 hours. The line stays in the history of your shell.
+
+A self-hosted controller also needs its address:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/zqxnet/releases/main/install.sh | ZQX_AUTH_KEY=<key> ZQX_SERVER=<address> bash
+```
+
+On a node that has already joined, run the first line again: the script installs the new release, and the node keeps its identity and its xnet.
 
 ### Option 2: by hand
 

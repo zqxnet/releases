@@ -57,7 +57,7 @@ Connect to a controller and join the fabric. The daemon keeps the settings. Afte
 
 **With your account:** run `zqx up` with no key. The node prints a link, and opens your browser on a desktop. Log in; on the node itself that is all. The node then joins your xnet, as you (refer to [`zqx login`](#zqx-login)).
 
-**With a key** (servers, containers, CI): copy the command from the console (**Add node**):
+**With a key** (servers, containers, CI): make a key in the console (**Settings** > **Join keys**):
 
 ```bash
 zqx up --auth-key <key>
@@ -68,7 +68,7 @@ The node asks ZQX (`fabric.zqxnet.com`) where your xnet's controllers are, and c
 | Option | Environment | Meaning |
 | --- | --- | --- |
 | `--server <address>` | `ZQX_SERVER` | The controller. The default with a key is `fabric.zqxnet.com`: ZQX directs the node to its xnet's controllers. A self-hosted controller takes its own address. `console.zqxnet.com` is the website, not a server: it is refused. |
-| `--auth-key <key>` (alias `--auth-token`) | `ZQX_AUTH_TOKEN` | The pre-auth key from the console. A key of the form `<key>.<controller node ID>` also pins the controller. |
+| `--auth-key <key>` (alias `--auth-token`) | `ZQX_AUTH_TOKEN` | The join key from the console. A key of the form `<key>.<controller node ID>` also pins the controller. |
 | `--hostname <name>` | `ZQX_NAME` | Fix the node's name. Without it, the name follows the OS hostname, also when the hostname changes (checked each minute; the node then starts a new controller session with the new name). `--hostname auto` lets the name follow the hostname again. A name that an admin gives the node in the console wins over both, until the admin chooses **Use the node's hostname**. Two nodes with one name in an xnet: the later one gets `-2`, `-3` and so on. |
 | `--ephemeral[=true\|false]` | `ZQX_EPHEMERAL` | Mark the node as short-lived (for example a CI runner or a container). The daemon keeps this setting. It accepts `true`, `false`, `1`, `0`, `yes` and `no`. The controller removes an ephemeral node when it leaves (`zqx down`), or when it stays offline longer than the xnet's timeout (10 minutes by default; set it in the console under **Keys & settings**). |
 | `--accept-dns[=true\|false]` | `ZQX_ACCEPT_DNS` | Use fabric names and the xnet's DNS settings through this machine's DNS. On by default. `--accept-dns=false` leaves the machine's DNS as it is, for example on a server with its own resolver. The daemon keeps this setting. The console shows the nodes that turned it off. |

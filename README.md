@@ -9,7 +9,7 @@
 
 - Each connection uses pinned mutual TLS 1.3 with the hybrid post-quantum `X25519MLKEM768` key exchange (X25519 and FIPS 203 ML-KEM-768).
 - Nodes connect directly when they can, and through a ZQX relay when they cannot.
-- Access rules decide who can reach what. A request that no rule permits is refused.
+- Access rules decide who can reach what. A new network starts with one rule that allows every connection inside it. When you replace that rule, a request that no rule permits is refused.
 
 This repository has the official ZQX installers, packages and user guides. To manage your network, users and access rules, log in to the ZQX console at [console.zqxnet.com](https://console.zqxnet.com).
 
@@ -36,18 +36,16 @@ To run your own controller, free, refer to [Run your own controller](docs/self-h
 
 ### 1. Add a node to your network
 
-**With your account:** run `zqx up` on the node. It prints a link (and opens your browser on a desktop). Log in, check the node, and click **Connect**. On Windows and macOS, you can also select **Log in…** from the ZQX tray or menu bar icon.
+In the [console](https://console.zqxnet.com), choose **Nodes** > **Add node**. The dialog has two tabs:
 
-**With a key** (servers, containers, CI):
+- **This computer:** download the installer for your system, install it, and log in.
+- **A server** (Linux): copy one line and run it on the server. It installs ZQX and joins your network.
 
-1. In the console, click **Add node**.
-2. Copy the command, and run it on the node. It looks like this:
+On a node that has ZQX, run `sudo zqx up`, or select **Log in…** from the ZQX icon in the menu bar or the tray. With a key from the console:
 
-   ```bash
-   zqx up --auth-key zqx_key_...
-   ```
-
-On Windows, you can also copy the command and select **Join with auth key…** from the ZQX tray icon.
+```bash
+sudo zqx up --auth-key zqx_key_...
+```
 
 ### 2. Check the node and its peers
 
