@@ -45,6 +45,8 @@ On Windows, `zqx` and the service use a protected named pipe. Refer to the [inst
 | [`zqx service`](#zqx-service) | Install, start, stop or remove the background service |
 | [`zqx daemon`](#zqx-daemon) | Run the daemon in the foreground |
 
+**Help:** `zqx --help` names the ten commands of a first week. `zqx help --all` names every command. `zqx help <command>` explains one.
+
 **Options for all commands:** `-s, --socket <path>` (the daemon's socket), `-h, --help`, `-V, --version`.
 
 **JSON output:** `zqx status`, `zqx peers`, `zqx apps`, `zqx labels` and `zqx test-access` accept `--json`.
@@ -70,7 +72,7 @@ The node asks ZQX (`fabric.zqxnet.com`) where your xnet's controllers are, and c
 | `--server <address>` | `ZQX_SERVER` | The controller. The default with a key is `fabric.zqxnet.com`: ZQX directs the node to its xnet's controllers. A self-hosted controller takes its own address. `console.zqxnet.com` is the website, not a server: it is refused. |
 | `--auth-key <key>` (alias `--auth-token`) | `ZQX_AUTH_TOKEN` | The join key from the console. A key of the form `<key>.<controller node ID>` also pins the controller. |
 | `--hostname <name>` | `ZQX_NAME` | Fix the node's name. Without it, the name follows the OS hostname, also when the hostname changes (checked each minute; the node then starts a new controller session with the new name). `--hostname auto` lets the name follow the hostname again. A name that an admin gives the node in the console wins over both, until the admin chooses **Use the node's hostname**. Two nodes with one name in an xnet: the later one gets `-2`, `-3` and so on. |
-| `--ephemeral[=true\|false]` | `ZQX_EPHEMERAL` | Mark the node as short-lived (for example a CI runner or a container). The daemon keeps this setting. It accepts `true`, `false`, `1`, `0`, `yes` and `no`. The controller removes an ephemeral node when it leaves (`zqx down`), or when it stays offline longer than the xnet's timeout (10 minutes by default; set it in the console under **Keys & settings**). |
+| `--ephemeral[=true\|false]` | `ZQX_EPHEMERAL` | Mark the node as short-lived (for example a CI runner or a container). The daemon keeps this setting. It accepts `true`, `false`, `1`, `0`, `yes` and `no`. The controller removes an ephemeral node when it leaves (`zqx down`), or when it stays offline longer than the xnet's timeout (10 minutes by default; set it in the console under **Settings** > **General**). |
 | `--accept-dns[=true\|false]` | `ZQX_ACCEPT_DNS` | Use fabric names and the xnet's DNS settings through this machine's DNS. On by default. `--accept-dns=false` leaves the machine's DNS as it is, for example on a server with its own resolver. The daemon keeps this setting. The console shows the nodes that turned it off. |
 
 **Node approval:** if the xnet needs approval for new nodes, the node waits with no access until an Owner or Admin approves it.
@@ -101,7 +103,7 @@ zqx login
 
 ### Login expiry
 
-A person's login on a node lasts the xnet's login lifetime: 180 days by default, from 1 to 365 days, or off (**Keys & settings**, **Login lifetime**). Labels never expire.
+A person's login on a node lasts the xnet's login lifetime: 180 days by default, from 1 to 365 days, or off (**Settings** > **General**, **Login lifetime**). Labels never expire.
 
 - **From 14 days before,** `zqx status` shows "Log in again before `<date>` to keep your access on this node." The tray and the menu bar show it, with **Log in again…**, and the tray gives a notice at 14, 3 and 1 days.
 - **Log in again before the date** with `zqx login` or **Log in again…**. The node stays connected, and keeps its fabric IP, name and labels.
@@ -111,7 +113,7 @@ A person's login on a node lasts the xnet's login lifetime: 180 days by default,
 
 ### Node expiry
 
-An xnet can turn on node expiry (off by default; **Keys & settings**). Every node must then be renewed by an Owner or Admin in the console within the period: 30 to 365 days.
+An xnet can turn on node expiry (off by default; **Settings** > **General**). Every node must then be renewed by an Owner or Admin in the console within the period: 30 to 365 days.
 
 - From 14 days before, `zqx status` shows "This node expires on `<date>`. Ask an administrator to renew it." The tray and the menu bar show it too.
 - After the date, the node has no access until it is renewed. It stays in its xnet, with its name and fabric IP.
@@ -121,7 +123,7 @@ An xnet can turn on node expiry (off by default; **Keys & settings**). Every nod
 
 A node with no label and no person has no identity: nothing says what it is, or who answers for it.
 
-- It loses access after the xnet's identify time: 72 hours by default, from 1 hour to 30 days (**Keys & settings**, **Identify nodes**). The limit cannot be turned off.
+- It loses access after the xnet's identify time: 72 hours by default, from 1 hour to 30 days (**Settings** > **General**, **Identify nodes**). The limit cannot be turned off.
 - The time starts when the node has neither: when it joins with a key that has no labels, when its last label goes, or when its person logs out or leaves the xnet.
 - After that time, no node can reach it, and it reaches none. It stays in the xnet, with its name and fabric IP.
 - A label, or a person who logs in (`zqx login`), gives the access back at once.
@@ -168,7 +170,22 @@ On an ephemeral node, `zqx down` leaves the fabric for good: the controller remo
 
 ### `zqx status`
 
-Show the state of this node, then the peers that it uses.
+Show if this node is connected, who it is, and what needs your attention.
+
+```text
+Status:              Connected
+Name:                dana-laptop
+Fabric IP:           100.64.0.12
+Login:               Logged in as dana@acme.example
+Other nodes:         4 of 6 online (zqx peers)
+More:                zqx status --details
+```
+
+- `Status:` is `Connected`, `Connecting`, `Reconnecting`, `Refused by the controller`, `Logging in` or `Waiting for approval`. When this node has no controller, a `Cause:` line says why.
+- Each thing that needs you adds a line, for example a login that expires soon, an adapter that does not work, or a DNS problem.
+- `--details` shows everything. `--json` gives everything to a script: the text of `zqx status` can change between releases.
+
+#### `zqx status --details`
 
 ```text
 === zqx Node Status ===
@@ -191,7 +208,7 @@ Fabric Peers:
 ```
 
 - `Controller:` is the controller that this node reached. A node that joined through `fabric.zqxnet.com` shows the controller of its xnet, not `fabric.zqxnet.com`.
-- A node that the controller refused shows why, for example "This key was used already", and what to do: make a new key in the console, then run `zqx up --auth-key <key>`.
+- A node that the controller refused shows why, for example "This key was used already", and what to do: make a new key in the console (**Settings** > **Join keys**), then run `zqx up --auth-key <key>`.
 - `Controller Key:` is the controller node ID that this node pins. Before the first connection it shows `not pinned yet`. Refer to [Controller pinning](#controller-pinning).
 - `Recovery Key:` is the controller recovery key that this node pins, when it has one.
 - `Controller Set:` shows the controllers of this node's xnet, when the controller sends a set: its epoch and serial, and each controller with its role and address. Refer to [Controller sets](#controller-sets).
@@ -228,7 +245,7 @@ With `--json`, a peer that is not in use has `"listed": true` and an empty `id`.
 - **pings received:** pings from the peer that arrived directly. With none, the peer's pings do not reach this node.
 - **answers:** answers to this node's pings. With none, its pings, or the answers, do not get through.
 - **refused** (shown only when not zero): probes under a key that does not match this connection, probes with a clock difference over 30 s, and answers that came too late.
-- `zqx status` shows `Unknown Probes:` when pings arrived under a key that no connection has (for example, a peer that still uses its connection from before a restart).
+- `zqx status --details` shows `Unknown Probes:` when pings arrived under a key that no connection has (for example, a peer that still uses its connection from before a restart).
 - `--json` gives the same counters in `probes`.
 - A relayed pair that hears nothing on the direct path for 2 minutes stops its direct probes for 3 minutes, then looks again. Thus a router entry that went wrong (a peer's restart can do that) expires, and the next probe makes a new one. The daemon's log says when it pauses.
 
@@ -430,7 +447,7 @@ Nodes also pin the controller's key, in one of these ways:
 | Pre-auth key suffix | `zqx up --auth-key <key>.<controller node ID>` |
 | First use | With neither, the node pins the first controller that it reaches, and saves it in the state file. |
 
-The node refuses a controller with a different key. The controller shows its node ID at startup (`Controller node ID: …`). `zqx status` shows the key that the node pins (`Controller Key:`), so you can compare the two.
+The node refuses a controller with a different key. The controller shows its node ID at startup (`Controller node ID: …`). `zqx status --details` shows the key that the node pins (`Controller Key:`), so you can compare the two.
 
 ### Controller sets
 
@@ -454,7 +471,7 @@ The state file holds the node keys, the pre-auth key and the controller pins. A 
 
 - `zqxd` unseals the key one time, when it starts.
 - A copy of the state file is not usable on a different machine.
-- `zqx status` shows the protection (for example `State Protection: Sealed (System keychain)`).
+- `zqx status --details` shows the protection (for example `State Protection: Sealed (System keychain)`).
 - A plain state file from an earlier release becomes sealed when `zqxd` starts. The node keeps its identity.
 
 `ZQX_STATE_SEAL` sets the behaviour:
@@ -502,7 +519,7 @@ The resolver settings on each platform:
 
 ## DNS settings of the xnet
 
-An Owner or Admin sets these in the console, on the **Names & DNS** page. With no settings, each node keeps its own DNS for all names outside the xnet.
+An Owner or Admin sets these in the console, on the **Names & DNS** page, under **Advanced**. With no settings, each node keeps its own DNS for all names outside the xnet.
 
 | Setting | What it does |
 | --- | --- |
