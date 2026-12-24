@@ -28,7 +28,7 @@ ZQX never connects to the machine. The controller connects out.
 
 ## Install
 
-1. In the console (`https://console.zqxnet.com`), open **Controllers** and click **Add your own controller**. The console makes a connection token.
+1. In the console (`https://console.zqxnet.com`), open **Advanced** > **Controllers** and click **Add your own controller**. The console makes a connection token.
 2. Under **Start it with**, choose **Docker**, **Compose** or **Kubernetes**, then click its **Copy** button.
 3. On the machine, start the controller with what you copied:
    - **Docker:** run the command. If your user is not in the `docker` group, run `sudo -s` first.
