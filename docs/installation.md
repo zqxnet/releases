@@ -2,11 +2,12 @@
 
 This guide tells how to install ZQX on Windows, macOS and Linux.
 
-All files are on the [releases page](https://github.com/zqxnet/releases/releases/latest).
+The files are on the [releases page](https://github.com/zqxnet/releases/releases/latest). The Windows installer `zqx-setup.exe` has its own link in the table.
 
 | System | Use | Download |
 | --- | --- | --- |
-| Windows | Install for all users, with the service and the tray (recommended) | `zqx-setup-x86_64.exe` or `zqx-setup-arm64.exe` |
+| Windows | Install for all users, with the service and the tray (recommended) | [`zqx-setup.exe`](https://zqxnet.com/download/windows) |
+| Windows | The full setup, for a PC with no internet access and for scripts | `zqx-setup-x86_64.exe` or `zqx-setup-arm64.exe` |
 | Windows | Portable, without the setup wizard | `zqx-windows-x86_64.zip` or `zqx-windows-arm64.zip` |
 | macOS | Full fabric IP routing (recommended) | `zqx-macos-arm64.dmg` (open `Install ZQX.pkg` in it), or `zqx-macos-arm64.pkg` |
 | macOS | The app only | `zqx-macos-arm64-app.zip` (move `ZQX.app` to `Applications`) |
@@ -18,7 +19,12 @@ All files are on the [releases page](https://github.com/zqxnet/releases/releases
 
 ### Option 1: setup wizard (recommended)
 
-Download `zqx-setup-x86_64.exe` (Intel and AMD) or `zqx-setup-arm64.exe` (Windows on ARM).
+1. Download [`zqx-setup.exe`](https://zqxnet.com/download/windows). It is the same file for Intel, AMD and ARM.
+2. Open it. It downloads the newest full setup, checks its signature and starts it.
+
+The PC must reach `github.com` and `release-assets.githubusercontent.com` over HTTPS. The installer uses the proxy settings of Windows. If it can't connect, it tells you why, and links to the full setup.
+
+**The full setup:** use `zqx-setup-x86_64.exe` (Intel and AMD) or `zqx-setup-arm64.exe` (Windows on ARM) for a PC with no internet access, and for [scripts](#silent-installation). It is the same setup that the installer downloads.
 
 **What the setup does:**
 - It installs the binaries (`zqx.exe`, `zqxd.exe`, `zqx-tray.exe`) and the Wintun adapter driver, with its licence (`WINTUN-LICENSE.txt`), in `C:\Program Files\ZQX`. The open-source notices (`THIRD-PARTY-NOTICES.txt`) are in the same folder.
@@ -52,7 +58,7 @@ Download `zqx-setup-x86_64.exe` (Intel and AMD) or `zqx-setup-arm64.exe` (Window
 
 ### Silent installation
 
-For Microsoft Intune, SCCM or Group Policy:
+For Microsoft Intune, SCCM or Group Policy, use the full setup. `zqx-setup.exe` has no silent mode.
 
 ```cmd
 zqx-setup-x86_64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
